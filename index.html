@@ -184,7 +184,7 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
       <span style="--c:var(--bad)" id="lgX"></span>
       <span style="--c:var(--blank)" id="lgB"></span>
     </div>
-    <p class="auto" id="auto" aria-live="polite">กำลังเชื่อมต่อ…</p>
+    <button type="button" class="save" id="save" disabled>กำลังเชื่อมต่อ…</button>
     </div>
     <div id="rows"></div>
   </section>
@@ -193,8 +193,8 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
 
 <style>
 .save{display:block;width:100%;margin:8px 0 6px;min-height:44px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
-.auto{margin:6px 0 4px;min-height:22px;text-align:center;font-size:13px;line-height:1.4;color:var(--mute)}
-.auto b{color:var(--pink)}
+.save:disabled{background:var(--blank);color:var(--mute);border:2px dashed var(--line);cursor:default}
+.save.ghost{background:var(--card);color:var(--pink);border:2px solid var(--pink)}
 .lnk{border:0;background:none;color:var(--pink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 2px}
 .gview{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:10px}
 .gbox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--card);border:2.5px solid var(--line);border-radius:24px;box-shadow:0 8px 0 var(--line);padding:14px 16px 10px}
@@ -315,13 +315,12 @@ try{
     if(s&&ok(s.o)&&ok(s.x)&&s.o+s.x<=n)tp={n,o:s.o,x:s.x};
   }catch(e){}
 
-  let ui={page:'tpat1',sub:{tgat:'tgat1',alevel:'phy'},vals:{},gsub:'tpat1',cur:{}};
+  let ui={page:'tpat1',sub:{tgat:'tgat1',alevel:'phy'},vals:{},gsub:'tpat1'};
   try{const s=JSON.parse(localStorage.getItem(KEY2));if(s&&typeof s==='object'){
     if(PAGES[s.page])ui.page=s.page;
     if(s.sub)for(const p of ['tgat','alevel'])if(PAGES[p].subs.some(d=>d.id===s.sub[p]))ui.sub[p]=s.sub[p];
     if(s.vals&&typeof s.vals==='object')ui.vals=s.vals;
     if(typeof s.gsub==='string')ui.gsub=s.gsub;
-    if(s.cur&&typeof s.cur==='object')ui.cur=s.cur;
   }}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tp));localStorage.setItem(KEY2,JSON.stringify(ui))}catch(e){}};
 
@@ -440,20 +439,19 @@ try{
     }
     $('msg').textContent=note;
     render(fromInput?k:null);
-    queueAuto();
+    updSave();
   }
 
   const rows=$('rows');
   rows.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;
     const k=b.dataset.k,cur=+$('f-'+k).value||0;set(k,cur+ +b.dataset.d,false)});
-  rows.addEventListener('input',e=>{const f=e.target;if(f.dataset.k&&f.value!=='')set(f.dataset.k,parseFloat(f.value),true)});
-  rows.addEventListener('focusout',e=>{const f=e.target;if(f.dataset.k)set(f.dataset.k,parseFloat(f.value),false)});
+  rows.addEventListener('input',e=>{const f=e.target;if(f.tagName==='INPUT'&&f.dataset.k&&f.value!=='')set(f.dataset.k,parseFloat(f.value),true)});
+  rows.addEventListener('focusout',e=>{const f=e.target;if(f.tagName==='INPUT'&&f.dataset.k)set(f.dataset.k,parseFloat(f.value),false)});
   rows.addEventListener('focusin',e=>{if(e.target.select)e.target.select()});
 
   $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;if(ui.page==='graph')ui.gsub=b.dataset.s;else ui.sub[ui.page]=b.dataset.s;build()});
   $('reset').addEventListener('click',()=>{
     if(ui.page==='tpat1')tp={n:tp.n,o:0,x:0};else{const d=subDef();ui.vals[d.id]=d.groups.map(g=>g.rows.map(()=>0))}
-    clearTimeout(autoT);delete ui.cur[current().subject];autoNote='';
     $('msg').textContent='';render();updSave();
   });
 
@@ -471,7 +469,7 @@ try{
   let entries=[];
   const api=()=>window.cloudApi;
   const tmo=setTimeout(()=>{if(cs.status==='loading'){cs={status:'error',message:'เชื่อมต่อไม่สำเร็จ'};updSave();if(ui.page==='graph')renderGraph()}},15000);
-  window.addEventListener('cloud-state',e=>{cs=e.detail;if(cs.status!=='loading')clearTimeout(tmo);if(cs.status!=='in'){entries=[];autoNote=''}updSave();if(ui.page==='graph')renderGraph()});
+  window.addEventListener('cloud-state',e=>{cs=e.detail;if(cs.status!=='loading')clearTimeout(tmo);if(cs.status!=='in'){entries=[];savedSig=''}updSave();if(ui.page==='graph')renderGraph()});
   window.addEventListener('cloud-entries',e=>{entries=e.detail;if(ui.page==='graph')renderGraph()});
 
   let toastT=0;
@@ -497,39 +495,27 @@ try{
     return{subject:d.id,score:r2(subScore(d)),detail};
   }
 
-  let autoT=0,autoNote='';
+  let savedSig='';
+  const sig=c=>c.subject+'|'+JSON.stringify(c.detail);
   const hasInput=c=>c.subject==='tpat1'?(c.detail.o+c.detail.x>0):Object.keys(c.detail).some(k=>c.detail[k].some(v=>v>0));
-  function queueAuto(){
-    clearTimeout(autoT);
-    if(cs.status!=='in'||ui.page==='graph')return;
-    if(!hasInput(current())){autoNote='';updSave();return}
-    autoNote='saving';updSave();
-    autoT=setTimeout(autoSave,1500);
+  function updSave(){
+    const b=$('save');b.classList.remove('ghost');
+    if(cs.status==='out'){b.disabled=false;b.classList.add('ghost');b.textContent='เข้าสู่ระบบเพื่อบันทึกคะแนน';return}
+    if(cs.status==='loading'){b.disabled=true;b.textContent='กำลังเชื่อมต่อ…';return}
+    if(cs.status!=='in'){b.disabled=true;b.textContent='ตอนนี้บันทึกคะแนนไม่ได้';return}
+    const c=current();
+    if(sig(c)===savedSig){b.disabled=true;b.textContent='บันทึกแล้ว ✓';return}
+    b.disabled=!hasInput(c);b.textContent='ทำครบทุกข้อแล้ว · บันทึก';
   }
-  function autoSave(){
+  function doSave(){
+    if(cs.status==='out'){signIn();return}
     const a=api();if(cs.status!=='in'||!a)return;
     const c=current();if(!hasInput(c))return;
-    const today=dkey(new Date()),cur=ui.cur[c.subject];
-    const fail=()=>{autoNote='fail';updSave()};
-    if(cur&&cur.date===today&&entries.some(e=>e.id===cur.id)){
-      a.update(cur.id,{score:c.score,detail:c.detail}).catch(fail);
-    }else{
-      const id=a.newId();ui.cur[c.subject]={id,date:today};save();
-      a.put(id,{subject:c.subject,score:c.score,date:today,detail:c.detail}).catch(fail);
-    }
-    autoNote='saved:'+SNAME[c.subject]+':'+fmt(c.score);updSave();
+    a.put(a.newId(),{subject:c.subject,score:c.score,date:dkey(new Date()),detail:c.detail}).catch(()=>{savedSig='';updSave();toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง')});
+    savedSig=sig(c);updSave();
+    toast(`บันทึก ${SNAME[c.subject]} ${fmt(c.score)} คะแนนแล้ว`);
   }
-
-  function updSave(){
-    const el=$('auto');
-    if(cs.status==='out'){el.innerHTML='<button type="button" class="lnk" id="ain">เข้าสู่ระบบ</button> เพื่อบันทึกคะแนนอัตโนมัติ';return}
-    if(cs.status==='loading'){el.textContent='กำลังเชื่อมต่อ…';return}
-    if(cs.status!=='in'){el.textContent='ตอนนี้บันทึกคะแนนไม่ได้';return}
-    if(autoNote==='saving'){el.textContent='กำลังบันทึก…';return}
-    if(autoNote==='fail'){el.textContent='บันทึกไม่สำเร็จ ลองแก้คะแนนอีกครั้ง';return}
-    if(autoNote.indexOf('saved:')===0){const p=autoNote.split(':');el.innerHTML=`บันทึกแล้ว · ${esc(p[1])} วันนี้ <b>${esc(p[2])}</b> · กดล้างค่าเพื่อเริ่มชุดใหม่`;return}
-    el.textContent='กรอกคะแนนแล้วระบบจะบันทึกให้เอง';
-  }
+  $('save').addEventListener('click',doSave);
 
   const inApp=/Instagram|FBAN|FBAV|Line\/|KAKAOTALK|TikTok/i.test(navigator.userAgent);
   function signIn(){
@@ -537,7 +523,7 @@ try{
     const a=api();if(!a)return;
     a.signIn().catch(err=>{const c=err&&err.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;toast(c==='auth/popup-blocked'?'เบราว์เซอร์บล็อกหน้าต่างเข้าสู่ระบบ':'เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้ง')});
   }
-  $('auto').addEventListener('click',e=>{if(e.target.id==='ain')signIn()});
+
 
   const sorted=k=>entries.filter(e=>e.subject===k).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.t||0)-(b.t||0));
 
@@ -558,7 +544,7 @@ try{
       return;
     }
     const list=sorted(ui.gsub),name=SNAME[ui.gsub];
-    if(!list.length){box.innerHTML=`<div class="empty"><b>ยังไม่มีคะแนน${esc(name)}</b>ไปที่หน้าคิดคะแนนแล้วกรอกคะแนน ระบบจะบันทึกให้เอง</div>`;return}
+    if(!list.length){box.innerHTML=`<div class="empty"><b>ยังไม่มีคะแนน${esc(name)}</b>ไปที่หน้าคิดคะแนน กรอกคะแนน แล้วกด "ทำครบทุกข้อแล้ว · บันทึก"</div>`;return}
     const lastE=list[list.length-1],prev=list.length>1?list[list.length-2]:null;
     const best=Math.max.apply(null,list.map(e=>e.score));
     const diff=prev?r2(lastE.score-prev.score):null;
@@ -604,7 +590,7 @@ try{
     const ed=e.target.closest('[data-ed]'),del=e.target.closest('[data-del]');
     if(del){const en=entries.filter(x=>x.id===del.dataset.del)[0];if(!en)return;
       dialog(`ลบคะแนน ${dshow(en.date)}?`,`<p style="margin:0;text-align:center;color:var(--mute);font-size:14px">${esc(SNAME[en.subject])} ${esc(fmt(en.score))} คะแนน · ลบแล้วเอากลับไม่ได้</p>`,[
-        {label:'ลบ',cls:'d',run:()=>{const c=ui.cur[en.subject];if(c&&c.id===en.id){delete ui.cur[en.subject];save()}api().remove(en.id).catch(()=>toast('ลบไม่สำเร็จ'));toast('ลบแล้ว')}},{label:'ยกเลิก'}]);return}
+        {label:'ลบ',cls:'d',run:()=>{api().remove(en.id).catch(()=>toast('ลบไม่สำเร็จ'));toast('ลบแล้ว')}},{label:'ยกเลิก'}]);return}
     if(ed){const en=entries.filter(x=>x.id===ed.dataset.ed)[0];if(!en)return;
       dialog('แก้คะแนน',`<label>วันที่<input type="date" id="eDate" value="${esc(en.date)}" max="${dkey(new Date())}"></label><label>คะแนน<input type="number" id="eScore" inputmode="decimal" step="0.01" value="${esc(en.score)}"></label>`,[
         {label:'บันทึก',cls:'p',run:()=>{const d=$('eDate').value,v=parseFloat($('eScore').value);
