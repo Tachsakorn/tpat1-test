@@ -22,11 +22,11 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.wrap{max-width:520px;margin:0 auto;padding:12px 16px 84px;padding:max(12px,env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));height:100vh;height:100dvh;min-height:520px;display:flex;flex-direction:column}
+.wrap{max-width:520px;margin:0 auto;padding:12px 16px 76px;padding:max(12px,env(safe-area-inset-top)) 16px calc(76px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;font-weight:700;text-align:center;text-wrap:balance}
 .sub{margin:2px 0 0;text-align:center;color:var(--mute);font-size:13.5px}
 .sub b{background:var(--hi);color:#5a2640;padding:0 8px;border-radius:999px;font-weight:500;white-space:nowrap}
-.scene{display:block;width:100%;flex:1 1 140px;min-height:0;max-height:270px;margin:4px auto -2px;position:relative;z-index:1}
+.scene{display:block;width:100%;flex:1 1 0px;min-height:0;max-height:270px;margin:4px auto -2px;position:relative;z-index:1}
 .fly{animation:flap 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .fly.b2{animation-delay:-1.2s;animation-duration:4.2s}
 .fly.b3{animation-delay:-2.4s}
@@ -105,6 +105,7 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
 .of{color:var(--mute);font-size:15px;white-space:nowrap}
 .calc{margin:4px 0 10px;text-align:center;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .avg{margin:-6px 0 10px;text-align:center;font-size:13px;color:var(--ink)}
+.err{margin:-4px 0 8px;text-align:center;font-size:12.5px;color:var(--bad);overflow-wrap:anywhere}
 .avg b{color:var(--pink)}
 .strip{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));grid-gap:4px;gap:4px;margin-bottom:8px}
 .strip i{height:0;padding-bottom:100%;border-radius:50%;background:var(--blank);border:1.5px solid var(--line);transition:background .2s}
@@ -133,15 +134,15 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
 .reset{display:block;flex:none;margin:12px auto 0;background:var(--card);border:2px solid var(--line);border-radius:999px;color:var(--mute);font-size:14px;cursor:pointer;padding:0 22px;min-height:38px}
 .reset:hover{color:var(--ink)}
 .panel{flex:none}
-@media (max-height:720px){.row{padding:4px 0}.step button{width:40px;height:40px}.step input{height:40px;width:58px}.blank{width:150px}.calc{margin:2px 0 8px}.reset{min-height:34px;margin-top:8px}.sub{font-size:12.5px}}
-@media (max-height:640px){.lb small{display:none}}
+@media (max-height:720px){.row{padding:4px 0}.step button{width:40px;height:40px}.step input{height:40px;width:58px}.blank{width:150px}.calc{margin:2px 0 8px}.reset{min-height:34px;margin-top:8px}.sub{font-size:12.5px}.card{padding-top:12px}.avg{margin:-4px 0 6px}}
+@media (max-height:640px){.lb small{display:none}.row{padding:3px 0}.reset{margin-top:6px}.chips{margin-top:6px}.calc{margin:2px 0 6px}}
 @media (min-width:700px){
-  .wrap{max-width:820px;padding-left:32px;padding-right:32px;padding-bottom:104px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .wrap{max-width:820px;padding-left:32px;padding-right:32px;padding-bottom:96px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   h1{font-size:34px}.sub{font-size:15px}
   .chips{justify-content:center;flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}
   .chips button{margin:0 4px 8px;min-height:42px;padding:0 18px;font-size:15px}
   .wrap{justify-content:center}
-  .scene{flex:0 1 auto;height:40vh;max-height:420px;min-height:120px}
+  .scene{flex:1 1 0px;max-height:420px;max-height:min(40vh,420px);min-height:0}
   .card{display:flex;align-items:center;padding:26px 30px;border-radius:30px}
   .res{flex:1 1 0;padding-right:30px;border-right:2px dashed var(--line);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
   #rows{flex:1.4 1 0;padding-left:30px}
@@ -166,7 +167,7 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
   #rows{padding:0}
   #rows .row:first-child{border-top:2px dashed var(--line)}
 }
-@media (min-width:700px) and (max-height:760px){.big{font-size:72px}.row{padding:6px 0}.scene{height:30vh}}
+@media (min-width:700px) and (max-height:760px){.big{font-size:72px}.row{padding:6px 0}.scene{max-height:30vh}}
 </style>
   <div class="panel">
   <section class="card" aria-label="เครื่องคิดคะแนน">
@@ -176,6 +177,7 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
       <span class="big" id="score">0</span><span class="of">จาก 100 คะแนน</span>
     </div>
     <p class="calc" id="calc">&nbsp;</p>
+    <p class="err" id="err" role="alert" hidden></p>
     <p class="avg" id="avg" hidden></p>
     <div class="strip" id="strip" aria-hidden="true"></div>
     <div class="bar" id="bar" aria-hidden="true"><span class="o" id="barO"></span><span class="x" id="barX"></span></div>
@@ -209,7 +211,7 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
 .chart .pt{fill:var(--card);stroke:var(--pink);stroke-width:2.5}
 .chart .last{fill:var(--pink)}
 .chart .lbl{fill:var(--ink);font-size:13px;font-weight:700}
-.list{list-style:none;margin:6px 0 0;padding:0;max-height:26vh;overflow-y:auto;border-top:2px dashed var(--line)}
+.list{flex:none;list-style:none;margin:6px 0 0;padding:0;max-height:26vh;overflow-y:auto;border-top:2px dashed var(--line)}
 .list li{display:flex;align-items:center;padding:6px 0;border-bottom:1.5px solid var(--blank)}
 .list .d{flex:1 1 auto;color:var(--mute);font-size:14px}
 .list .v{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;margin-right:8px}
@@ -224,6 +226,7 @@ h1{margin:0;font-size:24px;font-size:clamp(21px,5.6vw,30px);line-height:1.15;fon
   .gbox .empty{grid-column:1/3;grid-row:1/3}
 }
 body.g .scene,body.g .panel{display:none}
+@media (min-width:700px) and (min-height:641px){body.g .wrap{height:100vh;height:100dvh}}
 @media (min-width:1000px) and (orientation:landscape){
   body.g .wrap{display:flex;flex-direction:column;max-width:1100px}
   body.g h1{font-size:34px}
@@ -241,6 +244,7 @@ body.g .scene,body.g .panel{display:none}
 .ld{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;display:flex;align-items:center;justify-content:center;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .ld.on{opacity:1;visibility:visible;transition:opacity .15s;animation:ldout .2s 2.5s forwards}
 @keyframes ldout{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.ld.on{animation:ldout .01s 2.5s forwards!important}}
 .ld img{width:min(46vw,190px);height:auto;filter:drop-shadow(0 8px 14px rgba(90,38,64,.18))}
 .ld.on img{animation:spin .95s cubic-bezier(.55,.05,.35,1) both}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
@@ -262,7 +266,7 @@ body.g .scene,body.g .panel{display:none}
 .dlgA button{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:500;font-size:15px;cursor:pointer}
 .dlgA button.p{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
 .dlgA button.d{color:var(--bad);border-color:var(--bad)}
-.toast{position:fixed;left:50%;bottom:88px;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;max-width:90vw;margin:0;padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--card);font-size:14px;text-align:center}
+.toast{position:fixed;left:50%;top:12px;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:25;max-width:90vw;margin:0;padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--card);font-size:14px;text-align:center}
 @media (max-width:400px){.nav button{padding:0 14px;font-size:14px}}
 </style>
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlgBox"><p class="dlgT" id="dlgT"></p><div class="dlgB" id="dlgB"></div><div class="dlgA" id="dlgA"></div></div></div>
@@ -271,8 +275,8 @@ body.g .scene,body.g .panel{display:none}
 <script>
 (function(){
 'use strict';
-function showErr(m){var c=document.getElementById('calc');if(c){c.textContent='มีข้อผิดพลาด: '+m;c.style.color='#c0392b'}}
-window.addEventListener('error',function(ev){showErr(ev.message)});
+function showErr(m){var c=document.getElementById('err');if(c){c.textContent='มีข้อผิดพลาด: '+m;c.hidden=false}}
+window.addEventListener('error',function(ev){var own=location.href.split(/[?#]/)[0];if(ev.filename&&ev.filename.split(/[?#]/)[0]===own)showErr(ev.message)});
 try{
   const $=id=>document.getElementById(id);
   const KEY='tpat1-link-calc', KEY2='score-calc-v2';
@@ -287,6 +291,7 @@ try{
   const part=(name,i)=>({n:15,rows:[{label:`พาร์ท ${i} ${name}`,hint:'ได้กี่ข้อ จาก 15',p:25/15}]});
   const sci3=(id,name)=>({id,name,note:'30 ข้อ เต็ม 100 · ไม่ติดลบ',groups:[mc(25,3,'ปรนัย ตอบถูก'),num(5,5)]});
 
+  const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const PAGES={
     tpat1:{title:'คิดคะแนน TPAT1 พาร์ทเชื่อมโยง'},
     graph:{title:'กราฟความคืบหน้า'},
@@ -315,12 +320,13 @@ try{
     if(s&&ok(s.o)&&ok(s.x)&&s.o+s.x<=n)tp={n,o:s.o,x:s.x};
   }catch(e){}
 
-  let ui={page:'tpat1',sub:{tgat:'tgat1',alevel:'phy'},vals:{},gsub:'tpat1'};
+  let ui={page:'tpat1',sub:{tgat:'tgat1',alevel:'phy'},vals:{},gsub:'tpat1',saved:{}};
   try{const s=JSON.parse(localStorage.getItem(KEY2));if(s&&typeof s==='object'){
-    if(PAGES[s.page])ui.page=s.page;
+    if(has(PAGES,s.page))ui.page=s.page;
     if(s.sub)for(const p of ['tgat','alevel'])if(PAGES[p].subs.some(d=>d.id===s.sub[p]))ui.sub[p]=s.sub[p];
     if(s.vals&&typeof s.vals==='object')ui.vals=s.vals;
     if(typeof s.gsub==='string')ui.gsub=s.gsub;
+    if(s.saved&&typeof s.saved==='object')ui.saved=s.saved;
   }}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tp));localStorage.setItem(KEY2,JSON.stringify(ui))}catch(e){}};
 
@@ -376,7 +382,7 @@ try{
   }
 
   function render(skip){
-    let s,max,calc,parts=[];
+    let s,calc;
     if(ui.page==='tpat1'){
       const {n,o,x}=tp,b=n-o-x;s=o*T.R-x*T.W;
       $('sub').innerHTML=`${n} ข้อ เต็ม 100 · ถูก <b>+2.5</b> · ผิด <b>−3</b> · ไม่ตอบ 0`;
@@ -422,16 +428,18 @@ try{
       if(k==='n'){
         if(n<1)n=1;
         if(n>T.MAX){n=T.MAX;note=`ตั้งได้สูงสุด ${T.MAX} ข้อนะ`}
+        if(fromInput&&n<tp.o+tp.x)return;
         tp.n=n;
-        if(tp.o+tp.x>n){tp.x=Math.max(0,n-tp.o);tp.o=Math.min(tp.o,n)}
-      }else{
+        if(tp.o+tp.x>n){tp.x=Math.max(0,n-tp.o);tp.o=Math.min(tp.o,n);note=`เหลือ ${n} ข้อ เลยปรับถูก/ผิดให้พอดี`}
+      }else if(k==='o'||k==='x'){
         const cap=tp.n-tp[k==='o'?'x':'o'];
         if(n<0)n=0;
         if(n>cap){n=cap;note=`ถูก + ผิด รวมกันได้ไม่เกิน ${tp.n} ข้อนะ`}
         tp[k]=n;
-      }
+      }else return;
     }else{
       const d=subDef(),v=vals(d),[gi,ri]=k.split('-').map(Number),g=d.groups[gi];
+      if(!g||!g.rows[ri])return;
       const cap=g.n-g.rows.reduce((a,_,j)=>j===ri?a:a+v[gi][j],0);
       if(n<0)n=0;
       if(n>cap){n=cap;note=g.rows.length>1?`ข้อเชิงซ้อนรวมกันได้ไม่เกิน ${g.n} ข้อนะ`:`ส่วนนี้มีแค่ ${g.n} ข้อนะ`}
@@ -442,15 +450,22 @@ try{
     updSave();
   }
 
+  const scene=document.querySelector('.scene');
+  if(window.ResizeObserver)new ResizeObserver(()=>{scene.style.visibility=scene.getBoundingClientRect().height<40?'hidden':''}).observe(scene);
+
   const rows=$('rows');
+  const commit=()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'&&rows.contains(a))a.blur()};
   rows.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;
+    commit();
     const k=b.dataset.k,cur=+$('f-'+k).value||0;set(k,cur+ +b.dataset.d,false)});
   rows.addEventListener('input',e=>{const f=e.target;if(f.tagName==='INPUT'&&f.dataset.k&&f.value!=='')set(f.dataset.k,parseFloat(f.value),true)});
   rows.addEventListener('focusout',e=>{const f=e.target;if(f.tagName==='INPUT'&&f.dataset.k)set(f.dataset.k,parseFloat(f.value),false)});
   rows.addEventListener('focusin',e=>{if(e.target.select)e.target.select()});
 
-  $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;if(ui.page==='graph')ui.gsub=b.dataset.s;else ui.sub[ui.page]=b.dataset.s;build()});
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;commit();if(ui.page==='graph')ui.gsub=b.dataset.s;else ui.sub[ui.page]=b.dataset.s;build()});
   $('reset').addEventListener('click',()=>{
+    commit();
+    delete ui.saved[current().subject];
     if(ui.page==='tpat1')tp={n:tp.n,o:0,x:0};else{const d=subDef();ui.vals[d.id]=d.groups.map(g=>g.rows.map(()=>0))}
     $('msg').textContent='';render();updSave();
   });
@@ -458,7 +473,7 @@ try{
 
   const SUBJ=[['tpat1','TPAT1'],['tgat1','TGAT1'],['tgat2','TGAT2'],['tgat3','TGAT3'],['phy','ฟิสิกส์'],['chem','เคมี'],['bio','ชีวะ'],['math1','คณิต 1'],['eng','อังกฤษ'],['thai','ไทย'],['soc','สังคม']];
   const SNAME={};SUBJ.forEach(x=>{SNAME[x[0]]=x[1]});
-  if(!SNAME[ui.gsub])ui.gsub='tpat1';
+  if(!has(SNAME,ui.gsub))ui.gsub='tpat1';
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pad2=n=>(n<10?'0':'')+n;
   const dkey=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
@@ -469,7 +484,7 @@ try{
   let entries=[];
   const api=()=>window.cloudApi;
   const tmo=setTimeout(()=>{if(cs.status==='loading'){cs={status:'error',message:'เชื่อมต่อไม่สำเร็จ'};updSave();if(ui.page==='graph')renderGraph()}},15000);
-  window.addEventListener('cloud-state',e=>{cs=e.detail;if(cs.status!=='loading')clearTimeout(tmo);if(cs.status!=='in'){entries=[];savedSig=''}updSave();if(ui.page==='graph')renderGraph()});
+  window.addEventListener('cloud-state',e=>{cs=e.detail;if(cs.status!=='loading')clearTimeout(tmo);if(cs.status!=='in')entries=[];if(cs.status==='out'){ui.saved={};save()}updSave();if(ui.page==='graph')renderGraph()});
   window.addEventListener('cloud-entries',e=>{entries=e.detail;if(ui.page==='graph')renderGraph()});
 
   let toastT=0;
@@ -484,7 +499,7 @@ try{
     const f=$('dlgB').querySelector('input')||$('dlgA').querySelector('button');if(f)f.focus();
     $('dlgA').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const a=actions[+b.dataset.i];if(a.run&&a.run()===false)return;closeDlg()};
   }
-  function closeDlg(){$('dlg').hidden=true;$('dlgA').onclick=null;if(dlgBack&&dlgBack.focus)dlgBack.focus()}
+  function closeDlg(){$('dlg').hidden=true;$('dlgA').onclick=null;const t=dlgBack&&dlgBack.isConnected?dlgBack:document.querySelector('#nav [aria-current]');if(t)t.focus()}
   $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)closeDlg()});
 
@@ -495,24 +510,24 @@ try{
     return{subject:d.id,score:r2(subScore(d)),detail};
   }
 
-  let savedSig='';
-  const sig=c=>c.subject+'|'+JSON.stringify(c.detail);
+  const sig=c=>JSON.stringify(c.detail)+'|'+dkey(new Date());
   const hasInput=c=>c.subject==='tpat1'?(c.detail.o+c.detail.x>0):Object.keys(c.detail).some(k=>c.detail[k].some(v=>v>0));
   function updSave(){
+    if(ui.page==='graph')return;
     const b=$('save');b.classList.remove('ghost');
     if(cs.status==='out'){b.disabled=false;b.classList.add('ghost');b.textContent='เข้าสู่ระบบเพื่อบันทึกคะแนน';return}
     if(cs.status==='loading'){b.disabled=true;b.textContent='กำลังเชื่อมต่อ…';return}
     if(cs.status!=='in'){b.disabled=true;b.textContent='ตอนนี้บันทึกคะแนนไม่ได้';return}
     const c=current();
-    if(sig(c)===savedSig){b.disabled=true;b.textContent='บันทึกแล้ว ✓';return}
+    if(ui.saved[c.subject]===sig(c)){b.disabled=true;b.textContent='บันทึกแล้ว ✓';return}
     b.disabled=!hasInput(c);b.textContent='ทำครบทุกข้อแล้ว · บันทึก';
   }
   function doSave(){
     if(cs.status==='out'){signIn();return}
     const a=api();if(cs.status!=='in'||!a)return;
     const c=current();if(!hasInput(c))return;
-    a.put(a.newId(),{subject:c.subject,score:c.score,date:dkey(new Date()),detail:c.detail}).catch(()=>{savedSig='';updSave();toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง')});
-    savedSig=sig(c);updSave();
+    a.put(a.newId(),{subject:c.subject,score:c.score,date:dkey(new Date()),detail:c.detail}).catch(()=>{delete ui.saved[c.subject];save();updSave();toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง')});
+    ui.saved[c.subject]=sig(c);save();updSave();
     toast(`บันทึก ${SNAME[c.subject]} ${fmt(c.score)} คะแนนแล้ว`);
   }
   $('save').addEventListener('click',doSave);
@@ -565,19 +580,28 @@ try{
     const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
     const L=34,R=18,Tp=24,B=24,iw=W-L-R,ih=H-Tp-B;
     const vs=list.map(e=>e.score);
-    const lo=Math.min(0,Math.floor(Math.min.apply(null,vs)/25)*25),hi=Math.max(100,Math.ceil(Math.max.apply(null,vs)/25)*25);
+    const mn=Math.min(0,Math.min.apply(null,vs)),mx=Math.max(100,Math.max.apply(null,vs));
+    let st=25;while((mx-mn)/st>6)st*=2;
+    const lo=Math.floor(mn/st)*st,hi=Math.ceil(mx/st)*st;
     const y=v=>Tp+ih-(v-lo)/(hi-lo)*ih;
     const n=list.length,x=i=>n===1?L+iw/2:L+i*iw/(n-1);
     let g='';
-    for(let v=lo;v<=hi;v+=25)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1" ${v===0?'':'stroke-dasharray="3 4"'}/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+    for(let v=lo;v<=hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1" ${v===0?'':'stroke-dasharray="3 4"'}/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
     const pts=list.map((e,i)=>[x(i),y(e.score)]);
     const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
-    if(n>1)g+=`<path d="${line}L${pts[n-1][0].toFixed(1)} ${y(Math.max(lo,0))}L${pts[0][0].toFixed(1)} ${y(Math.max(lo,0))}Z" fill="var(--pink)" opacity=".13"/><path d="${line}" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(n>1)g+=`<path d="${line}L${pts[n-1][0].toFixed(1)} ${y(0)}L${pts[0][0].toFixed(1)} ${y(0)}Z" fill="var(--pink)" opacity=".13"/><path d="${line}" fill="none" stroke="var(--pink)" stroke-width="${n>40?2:3}" stroke-linejoin="round" stroke-linecap="round"/>`;
     const step=Math.max(1,Math.ceil(n/(W<420?4:7)));
+    const rad=n>40?2.5:n>20?3:4;
+    const span=i=>{const w=dshow(list[i].date).length*6.2+4,c=pts[i][0];return n>1&&i===0?[c,c+w]:n>1&&i===n-1?[c-w,c]:[c-w/2,c+w/2]};
+    const endAt=span(n-1)[0];let right=-1e9;
     pts.forEach((p,i)=>{
       const last=i===n-1;
-      g+=`<circle class="pt${last?' last':''}" cx="${p[0]}" cy="${p[1]}" r="${last?6:4}"/>`;
-      if(i%step===0||last)g+=`<text x="${p[0]}" y="${H-6}" text-anchor="${n>1&&i===0?'start':last&&n>1?'end':'middle'}">${esc(dshow(list[i].date))}</text>`;
+      g+=`<circle class="pt${last?' last':''}" cx="${p[0]}" cy="${p[1]}" r="${last?6:rad}"/>`;
+      if(!(i%step===0||last))return;
+      const sp=span(i);
+      if(!last&&(sp[0]<right+6||sp[1]+6>endAt))return;
+      right=sp[1];
+      g+=`<text x="${p[0]}" y="${H-6}" text-anchor="${n>1&&i===0?'start':last&&n>1?'end':'middle'}">${esc(dshow(list[i].date))}</text>`;
     });
     const lp=pts[n-1];
     g+=`<text class="lbl" x="${lp[0]}" y="${lp[1]-12}" text-anchor="${n>1?'end':'middle'}">${esc(fmt(list[n-1].score))}</text>`;
@@ -590,11 +614,12 @@ try{
     const ed=e.target.closest('[data-ed]'),del=e.target.closest('[data-del]');
     if(del){const en=entries.filter(x=>x.id===del.dataset.del)[0];if(!en)return;
       dialog(`ลบคะแนน ${dshow(en.date)}?`,`<p style="margin:0;text-align:center;color:var(--mute);font-size:14px">${esc(SNAME[en.subject])} ${esc(fmt(en.score))} คะแนน · ลบแล้วเอากลับไม่ได้</p>`,[
-        {label:'ลบ',cls:'d',run:()=>{api().remove(en.id).catch(()=>toast('ลบไม่สำเร็จ'));toast('ลบแล้ว')}},{label:'ยกเลิก'}]);return}
+        {label:'ลบ',cls:'d',run:()=>{delete ui.saved[en.subject];save();api().remove(en.id).catch(()=>toast('ลบไม่สำเร็จ'));toast('ลบแล้ว')}},{label:'ยกเลิก'}]);return}
     if(ed){const en=entries.filter(x=>x.id===ed.dataset.ed)[0];if(!en)return;
-      dialog('แก้คะแนน',`<label>วันที่<input type="date" id="eDate" value="${esc(en.date)}" max="${dkey(new Date())}"></label><label>คะแนน<input type="number" id="eScore" inputmode="decimal" step="0.01" value="${esc(en.score)}"></label>`,[
+      dialog('แก้คะแนน',`<label>วันที่<input type="date" id="eDate" value="${esc(en.date)}" max="${dkey(new Date())}"></label><label>คะแนน<input type="number" id="eScore" step="0.01" value="${esc(en.score)}"></label>`,[
         {label:'บันทึก',cls:'p',run:()=>{const d=$('eDate').value,v=parseFloat($('eScore').value);
           if(!DATE_RE.test(d)){toast('เลือกวันที่ก่อนนะ');return false}
+          if(d>dkey(new Date())){toast('เลือกวันที่ไม่เกินวันนี้นะ');return false}
           if(!isFinite(v)||v<-500||v>500){toast('คะแนนต้องอยู่ระหว่าง −500 ถึง 500');return false}
           api().update(en.id,{date:d,score:r2(v)}).catch(()=>toast('แก้ไม่สำเร็จ'));toast('แก้แล้ว')}},
         {label:'ยกเลิก'}]);}
@@ -606,18 +631,19 @@ try{
   const SPIN=still?350:950;
   let busy=false;
   function go(p,push){
-    if(!PAGES[p]||busy)return;
+    if(!has(PAGES,p)||busy)return;
     if(p===ui.page&&!push){return}
+    commit();
     busy=true;
     ld.classList.remove('on');void ld.offsetWidth;ld.classList.add('on');
     setTimeout(()=>{ui.page=p;build();if(push)history.replaceState(null,'','#'+p)},SPIN*0.45);
     setTimeout(()=>{ld.classList.remove('on');busy=false},SPIN);
   }
   $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b&&b.dataset.p!==ui.page)go(b.dataset.p,true)});
-  addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(PAGES[p]&&p!==ui.page)go(p,false)});
+  addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(has(PAGES,p)&&p!==ui.page)go(p,false)});
 
   const start=location.hash.slice(1);
-  if(PAGES[start])ui.page=start;
+  if(has(PAGES,start))ui.page=start;
   build();
   updSave();
   setTimeout(()=>ld.classList.remove('on'),SPIN);
@@ -634,7 +660,7 @@ else{
     const [A0,A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
     const app=A0.initializeApp(CONFIG);
     let db;
-    try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){db=F.getFirestore(app)}
+    try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
     const auth=A.getAuth(app);
     let uid=null,stop=null;
     const col=()=>F.collection(db,'users',uid,'scores');
